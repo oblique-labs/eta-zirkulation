@@ -1,0 +1,7 @@
+// Tests the app's plain Java logic on the JDK against a simulated heater.
+plugins { id 'java' }
+sourceSets.main.java {
+    srcDir '../app/src/main/java'
+    include '**/EtaClient.java', '**/Circulation.java'
+}
+dependencies { testImplementation 'junit:junit:4.13.2' }
