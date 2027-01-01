@@ -4,6 +4,8 @@ Android-App, die die Warmwasser-Zirkulation einer ETA-Heizung mit Frischwassermo
 
 > **Kein offizielles ETA-Produkt.** Die App ändert Einstellungen an deiner Heizung. Nutzung auf eigene Gefahr.
 
+**English:** Android app that starts the hot water circulation of an ETA heating system with a fresh water module on demand, using the local ETAtouch REST interface. Unofficial, not affiliated with ETA, use at your own risk. The app is in German.
+
 ## So funktioniert es
 
 Die Heizung kennt nur feste Zirkulationszeiten im 15-Minuten-Raster. Die App trägt deshalb in das freie Zeitfenster 3 des aktuellen Tages ein Fenster ein, das bereits läuft. Die Pumpe startet dann nach wenigen Sekunden.
@@ -22,6 +24,14 @@ Die Heizung kennt nur feste Zirkulationszeiten im 15-Minuten-Raster. Die App tr�
 
 Entwickelt für eine Anlage mit Software 3.51.1 und API 1.2.
 
+## Installieren
+
+1. Unter [Releases](https://github.com/oblique-labs/eta-zirkulation/releases/latest) die APK herunterladen.
+2. Auf dem Handy öffnen und die Installation aus dieser Quelle erlauben.
+3. In der App unten die IP-Adresse der eigenen Heizung eintragen.
+
+Vorher unbedingt prüfen, ob die Menüadressen zur eigenen Anlage passen (siehe unten). Weichen sie ab, muss die App angepasst und selbst gebaut werden.
+
 ## An die eigene Anlage anpassen
 
 - **IP-Adresse:** in der App unten antippen. Der Vorgabewert steht in `App.java`.
@@ -38,6 +48,8 @@ Benötigt werden JDK 17, Gradle 8.9 und das Android SDK (Plattform 34, Build-Too
 ```
 gradle :logictest:test :app:assembleDebug
 ```
+
+Für eine signierte Release-APK eine `keystore.properties` mit `storeFile`, `storePassword`, `keyAlias` und `keyPassword` anlegen und `gradle :app:assembleRelease` ausführen. Schlüssel und Passwörter nie committen.
 
 Die Tests laufen gegen eine simulierte Heizung. Die APK liegt danach in `app/build/outputs/apk/debug/`.
 
