@@ -12,7 +12,11 @@ class Circulation {
         String written();
         void clear();
     }
-    interface Progress { void show(String message); }
+    interface Progress {
+        void show(String message);
+        /** durationMs is the configured pump run time, 0 if unknown. */
+        default void pumpStarted(long durationMs) { }
+    }
 
     private final EtaClient eta;
     private final Store store;
@@ -44,6 +48,7 @@ class Circulation {
         if ("Ein".equals(eta.read(EtaClient.PROGRAM_ACTIVE)))
             return "Gerade läuft schon eine feste Zirkulationszeit. Nichts geändert.";
 
+        long runtime = Countdown.parseMs(eta.read(EtaClient.PUMP_RUNTIME));
         int begin = (now.getHour() * 60 + now.getMinute()) / 15;
         int end = Math.min(begin + 2, 96);
         if (cancelled()) return "Beendet.";
@@ -59,7 +64,7 @@ class Circulation {
             try {
                 boolean on = "Ein".equals(eta.read(EtaClient.PUMP));
                 errors = 0;
-                if (on && !ran) { ran = true; progress.show("Pumpe läuft. Gleich kannst du duschen."); }
+                if (on && !ran) { ran = true; progress.pumpStarted(runtime); progress.show("Pumpe läuft. Gleich kannst du duschen."); }
                 if (!on && ran) return "Fertig, du kannst duschen.";
             } catch (IOException e) {
                 if (++errors >= 10) throw e;

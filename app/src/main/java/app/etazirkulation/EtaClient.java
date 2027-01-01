@@ -16,6 +16,7 @@ class EtaClient {
     static final String FWM = "/user/var/79/10531/";
     static final String PROGRAM_ACTIVE = "12175/0/1109";
     static final String PUMP = "0/11137/0";
+    static final String PUMP_RUNTIME = "0/0/12174";
     static final String WATER_TEMP = "0/0/12291";
     static final String BUFFER_TEMP = "0/0/12243";
     static final String EMPTY = "00:00 - 00:00";

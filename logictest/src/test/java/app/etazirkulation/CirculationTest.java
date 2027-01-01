@@ -31,6 +31,7 @@ public class CirculationTest {
     @Before public void up() throws Exception {
         for (int d = 1; d <= 7; d++) vars.put(EtaClient.slot3(d), EtaClient.EMPTY);
         vars.put(EtaClient.PROGRAM_ACTIVE, "Aus");
+        vars.put(EtaClient.PUMP_RUNTIME, "3m  0,0s");
         server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
         server.createContext("/", x -> {
             String v = x.getRequestURI().getPath().substring(EtaClient.FWM.length());
@@ -112,6 +113,23 @@ public class CirculationTest {
     @Test public void lateEveningStopsAtMidnightAndUsesSunday() throws Exception {
         run(5000).run(LocalDateTime.of(2027, 1, 3, 23, 50));
         assertEquals("12175/0/1108 value=0&begin=95&end=96", writes.get(0));
+    }
+    @Test public void countdownUsesHeaterRuntime() throws Exception {
+        List<Long> started = new ArrayList<>();
+        new Circulation(eta, store, new Circulation.Progress() {
+            public void show(String m) { }
+            public void pumpStarted(long ms) { started.add(ms); }
+        }, 10, 100, 5000).run(FRIDAY);
+        assertEquals(List.of(180_000L), started);
+    }
+    @Test public void runtimeFormats() {
+        assertEquals(180_000, Countdown.parseMs("3m  0,0s"));
+        assertEquals(45_000, Countdown.parseMs("45,0s"));
+        assertEquals(3_600_000, Countdown.parseMs("60m  0,0s"));
+        assertEquals(0, Countdown.parseMs("xxx"));
+        assertEquals("3:00", Countdown.format(180_000));
+        assertEquals("0:01", Countdown.format(1));
+        assertEquals("0:00", Countdown.format(0));
     }
     @Test public void slotIdsMatchHeaterMenu() {
         assertEquals("12175/0/1084", EtaClient.slot3(1));

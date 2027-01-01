@@ -2,6 +2,6 @@
 plugins { id 'java' }
 sourceSets.main.java {
     srcDir '../app/src/main/java'
-    include '**/EtaClient.java', '**/Circulation.java'
+    include '**/EtaClient.java', '**/Circulation.java', '**/Countdown.java'
 }
 dependencies { testImplementation 'junit:junit:4.13.2' }

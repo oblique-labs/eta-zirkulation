@@ -13,6 +13,7 @@ import android.content.SharedPreferences;
 import android.net.ConnectivityManager;
 import android.net.Network;
 import android.net.NetworkCapabilities;
+import android.os.SystemClock;
 import java.net.HttpURLConnection;
 
 /** Shared Android helpers. */
@@ -70,14 +71,17 @@ final class App {
     }
 
     static Notification notification(Context c, String text, boolean ongoing) {
+        long left = ongoing ? RunService.pumpDuration - (SystemClock.elapsedRealtime() - RunService.pumpStart) : 0;
         NotificationManager nm = c.getSystemService(NotificationManager.class);
         nm.createNotificationChannel(new NotificationChannel("run", "Zirkulation", NotificationManager.IMPORTANCE_LOW));
-        return new Notification.Builder(c, "run").setSmallIcon(R.drawable.ic_drop)
+        Notification.Builder b = new Notification.Builder(c, "run").setSmallIcon(R.drawable.ic_drop)
                 .setContentTitle("Zirkulation").setContentText(text)
                 .setStyle(new Notification.BigTextStyle().bigText(text))
                 .setOngoing(ongoing).setAutoCancel(!ongoing)
-                .setContentIntent(PendingIntent.getActivity(c, 0, new Intent(c, MainActivity.class), PendingIntent.FLAG_IMMUTABLE))
-                .build();
+                .setContentIntent(PendingIntent.getActivity(c, 0, new Intent(c, MainActivity.class), PendingIntent.FLAG_IMMUTABLE));
+        if (RunService.pumpDuration > 0 && left > 0)
+            b.setWhen(System.currentTimeMillis() + left).setShowWhen(true).setUsesChronometer(true).setChronometerCountDown(true);
+        return b.build();
     }
 
     static void notify(Context c, String text) {

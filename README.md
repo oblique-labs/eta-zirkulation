@@ -9,7 +9,7 @@ Android-App, die die Warmwasser-Zirkulation einer ETA-Heizung mit Frischwassermo
 Die Heizung kennt nur feste Zirkulationszeiten im 15-Minuten-Raster. Die App trägt deshalb in das freie Zeitfenster 3 des aktuellen Tages ein Fenster ein, das bereits läuft. Die Pumpe startet dann nach wenigen Sekunden.
 
 1. Die App prüft, ob Zeitfenster 3 leer ist und gerade keine feste Zirkulationszeit läuft. Sonst ändert sie nichts.
-2. Sie setzt das Fenster und beobachtet die Pumpe.
+2. Sie setzt das Fenster, beobachtet die Pumpe und zeigt einen Countdown. Die Laufzeit liest sie aus der Heizung (`Zirkulation Laufzeit`).
 3. Nach dem ersten Pumpenlauf löscht sie das Fenster wieder, aber nur, wenn es noch den eigenen Eintrag enthält.
 4. Klappt das Löschen nicht, versucht Android es später erneut, auch nach einem Neustart.
 
